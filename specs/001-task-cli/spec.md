@@ -26,14 +26,14 @@ Como usuario quiero crear tareas con título, prioridad y descripción opcional 
 
 **Why this priority**: Sin tareas no hay nada que gestionar. Es la funcionalidad fundacional del CLI.
 
-**Independent Test**: Se puede ejecutar `task-cli add "Mi tarea"` y verificar que la tarea se crea con ID y estado "todo".
+**Independent Test**: Se puede ejecutar `task add "Mi tarea"` y verificar que la tarea se crea con ID y estado "todo".
 
 **Acceptance Scenarios**:
 
-1. **Given** el CLI instalado, **When** ejecuto `task-cli add "Comprar pan"`, **Then** la tarea se crea con título "Comprar pan", prioridad "medium", estado "todo" y un ID numérico autoincremental
-2. **Given** el CLI instalado, **When** ejecuto `task-cli add "Estudiar" --priority high --desc "Leer el capítulo 5"`, **Then** la tarea se crea con prioridad "high" y descripción "Leer el capítulo 5"
-3. **Given** el CLI instalado, **When** ejecuto `task-cli add ""`, **Then** el comando falla con mensaje de error indicando que el título es obligatorio
-4. **Given** el CLI instalado, **When** ejecuto `task-cli add "Tarea" --priority invalid`, **Then** el comando falla indicando que la prioridad debe ser high, medium o low
+1. **Given** el CLI instalado, **When** ejecuto `task add "Comprar pan"`, **Then** la tarea se crea con título "Comprar pan", prioridad "medium", estado "todo" y un ID numérico autoincremental
+2. **Given** el CLI instalado, **When** ejecuto `task add "Estudiar" --priority high --desc "Leer el capítulo 5"`, **Then** la tarea se crea con prioridad "high" y descripción "Leer el capítulo 5"
+3. **Given** el CLI instalado, **When** ejecuto `task add ""`, **Then** el comando falla con mensaje de error indicando que el título es obligatorio
+4. **Given** el CLI instalado, **When** ejecuto `task add "Tarea" --priority invalid`, **Then** el comando falla indicando que la prioridad debe ser high, medium o low
 
 ---
 
@@ -43,15 +43,15 @@ Como usuario quiero ver mis tareas en formato tabla con filtros para organizar m
 
 **Why this priority**: Sin listado no hay forma de ver lo creado. Es la segunda funcionalidad esencial del MVP.
 
-**Independent Test**: Crear 3 tareas, ejecutar `task-cli list` y verificar que se muestran en tabla con ID, título, estado, prioridad y fecha.
+**Independent Test**: Crear 3 tareas, ejecutar `task list` y verificar que se muestran en tabla con ID, título, estado, prioridad y fecha.
 
 **Acceptance Scenarios**:
 
-1. **Given** hay tareas creadas, **When** ejecuto `task-cli list`, **Then** se muestran todas las tareas en formato tabla con columnas ID, título, estado, prioridad y fecha de creación, ordenadas por fecha descendente
-2. **Given** hay tareas con diferentes estados, **When** ejecuto `task-cli list --status done`, **Then** solo se muestran las tareas con estado "done"
-3. **Given** hay tareas con diferentes prioridades, **When** ejecuto `task-cli list --priority high`, **Then** solo se muestran las tareas con prioridad "high"
-4. **Given** no hay tareas, **When** ejecuto `task-cli list`, **Then** se muestra mensaje "No hay tareas registradas"
-5. **Given** hay tareas, **When** ejecuto `task-cli list --status invalid`, **Then** el comando falla con mensaje indicando estados válidos
+1. **Given** hay tareas creadas, **When** ejecuto `task list`, **Then** se muestran todas las tareas en formato tabla con columnas ID, título, estado, prioridad y fecha de creación, ordenadas por fecha descendente
+2. **Given** hay tareas con diferentes estados, **When** ejecuto `task list --status done`, **Then** solo se muestran las tareas con estado "done"
+3. **Given** hay tareas con diferentes prioridades, **When** ejecuto `task list --priority high`, **Then** solo se muestran las tareas con prioridad "high"
+4. **Given** no hay tareas, **When** ejecuto `task list`, **Then** se muestra mensaje "No hay tareas registradas"
+5. **Given** hay tareas, **When** ejecuto `task list --status invalid`, **Then** el comando falla con mensaje indicando estados válidos
 
 ---
 
@@ -61,16 +61,16 @@ Como usuario quiero cambiar el estado de mis tareas para reflejar su progreso.
 
 **Why this priority**: Depende de tener tareas creadas (P1). El flujo de trabajo completo requiere avanzar tareas de todo → in-progress → done.
 
-**Independent Test**: Crear una tarea, ejecutar `task-cli status 1 in-progress`, luego `task-cli status 1 done`, y verificar el cambio de estado.
+**Independent Test**: Crear una tarea, ejecutar `task status 1 in-progress`, luego `task status 1 done`, y verificar el cambio de estado.
 
 **Acceptance Scenarios**:
 
-1. **Given** una tarea en estado "todo", **When** ejecuto `task-cli status 1 in-progress`, **Then** la tarea cambia a estado "in-progress"
-2. **Given** una tarea en estado "in-progress", **When** ejecuto `task-cli status 1 done`, **Then** la tarea cambia a estado "done"
-3. **Given** una tarea en estado "in-progress", **When** ejecuto `task-cli status 1 todo`, **Then** la tarea se devuelve a "todo" (backlog)
-4. **Given** una tarea en estado "done", **When** ejecuto `task-cli status 1 todo`, **Then** la tarea se reabre a estado "todo"
-5. **Given** una tarea en estado "todo", **When** ejecuto `task-cli status 1 done`, **Then** el comando falla indicando que no se puede pasar de "todo" a "done" directamente
-6. **Given** el ID de tarea no existe, **When** ejecuto `task-cli status 99 in-progress`, **Then** el comando falla con mensaje "Tarea con ID 99 no encontrada"
+1. **Given** una tarea en estado "todo", **When** ejecuto `task status 1 in-progress`, **Then** la tarea cambia a estado "in-progress"
+2. **Given** una tarea en estado "in-progress", **When** ejecuto `task status 1 done`, **Then** la tarea cambia a estado "done"
+3. **Given** una tarea en estado "in-progress", **When** ejecuto `task status 1 todo`, **Then** la tarea se devuelve a "todo" (backlog)
+4. **Given** una tarea en estado "done", **When** ejecuto `task status 1 todo`, **Then** la tarea se reabre a estado "todo"
+5. **Given** una tarea en estado "todo", **When** ejecuto `task status 1 done`, **Then** el comando falla indicando que no se puede pasar de "todo" a "done" directamente
+6. **Given** el ID de tarea no existe, **When** ejecuto `task status 99 in-progress`, **Then** el comando falla con mensaje "Tarea con ID 99 no encontrada"
 
 ---
 
@@ -80,15 +80,15 @@ Como usuario quiero modificar el título, descripción o prioridad de una tarea 
 
 **Why this priority**: Enhancement sobre funcionalidad existente. No bloquea el MVP.
 
-**Independent Test**: Crear una tarea, ejecutar `task-cli update 1 --title "Nuevo título" --priority low`, y verificar los cambios.
+**Independent Test**: Crear una tarea, ejecutar `task update 1 --title "Nuevo título" --priority low`, y verificar los cambios.
 
 **Acceptance Scenarios**:
 
-1. **Given** una tarea existente con ID 1, **When** ejecuto `task-cli update 1 --title "Nuevo título"`, **Then** el título de la tarea cambia a "Nuevo título"
-2. **Given** una tarea existente, **When** ejecuto `task-cli update 1 --priority high`, **Then** la prioridad cambia a "high"
-3. **Given** una tarea existente, **When** ejecuto `task-cli update 1 --desc "Nueva descripción"`, **Then** la descripción cambia a "Nueva descripción"
-4. **Given** una tarea existente, **When** ejecuto `task-cli update 1 --title ""`, **Then** el comando falla indicando que el título no puede estar vacío
-5. **Given** el ID de tarea no existe, **When** ejecuto `task-cli update 99 --title "X"`, **Then** el comando falla con mensaje "Tarea con ID 99 no encontrada"
+1. **Given** una tarea existente con ID 1, **When** ejecuto `task update 1 --title "Nuevo título"`, **Then** el título de la tarea cambia a "Nuevo título"
+2. **Given** una tarea existente, **When** ejecuto `task update 1 --priority high`, **Then** la prioridad cambia a "high"
+3. **Given** una tarea existente, **When** ejecuto `task update 1 --desc "Nueva descripción"`, **Then** la descripción cambia a "Nueva descripción"
+4. **Given** una tarea existente, **When** ejecuto `task update 1 --title ""`, **Then** el comando falla indicando que el título no puede estar vacío
+5. **Given** el ID de tarea no existe, **When** ejecuto `task update 99 --title "X"`, **Then** el comando falla con mensaje "Tarea con ID 99 no encontrada"
 
 ---
 
@@ -128,6 +128,7 @@ Como usuario quiero modificar el título, descripción o prioridad de una tarea 
 - **FR-021**: El sistema DEBE rechazar títulos con más de 200 caracteres con mensaje de error indicando el límite
 - **FR-022**: El sistema DEBE rechazar descripciones con más de 2000 caracteres con mensaje de error indicando el límite
 - **FR-023**: El sistema DEBE mostrar el encabezado de la tabla seguido del mensaje "No se encontraron tareas con el filtro aplicado." cuando un filtro de `list` no devuelve resultados
+- **FR-024**: El sistema DEBE almacenar descripciones vacías como NULL en la base de datos (al crear o actualizar con `--desc ""` el campo queda NULL)
 
 ### Key Entities
 

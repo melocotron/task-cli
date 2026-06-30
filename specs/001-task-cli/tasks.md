@@ -133,6 +133,8 @@ description: "Task list for Task CLI feature"
 - [ ] T032 Run through `quickstart.md` US2, US3, US4 acceptance scenarios likewise, recording any discrepancies with `contracts/cli.md`
 - [ ] T033 [P] Verify Spanish messages (FR-018): all error/help/success strings read in Spanish; no English leaked to user-facing output
 - [ ] T034 [P] Verify exit codes (FR-015): every CLI invocation exits with 0 on success, 1 on error (run `echo $?` after each test)
+- [ ] T036 [P] Run performance smoke test from `quickstart.md` (SC-001..003): `for i in $(seq 1 1000); do task add "Tarea $i" > /dev/null; done` y medir con `time task list` (<500ms) y `time task list --status todo` (<300ms)
+- [ ] T037 [P] Verify FR-024: ejecutar `task add "X" --desc ""` y luego `task list` (description queda NULL/vacía), y `task update 1 --desc ""` (igual comportamiento); confirmar que DB almacena NULL, no string vacío
 - [ ] T035 Final commit en `001-task-cli` con mensaje `feat: implement task CLI with all user stories`
 
 ---
