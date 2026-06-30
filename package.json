@@ -1,0 +1,29 @@
+{
+  "name": "task-cli",
+  "version": "0.1.0",
+  "description": "CLI de gestión de tareas personales",
+  "type": "module",
+  "bin": {
+    "task": "./bin/task"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": ["cli", "tasks", "productivity", "sqlite"],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^12.0.0",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

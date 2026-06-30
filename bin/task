@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+# POSIX wrapper para exponer `task` en sistemas Unix.
+# En Windows, npm genera un `.cmd` equivalente al instalar el paquete.
+set -e
+exec npx --yes tsx "$(dirname "$0")/../src/cli.ts" "$@"
