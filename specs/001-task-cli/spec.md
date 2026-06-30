@@ -8,6 +8,16 @@
 
 **Input**: User description: "CLI de gestión de tareas personales desde la terminal con TypeScript y SQLite"
 
+## Clarifications
+
+### Session 2026-06-29
+
+- Q: Idioma de salida del CLI → A: Español (todos los mensajes de usuario: help, errores, tabla y prompts)
+- Q: Concurrencia entre múltiples terminales → A: Modo WAL en SQLite; múltiples lecturas simultáneas y escrituras serializadas con espera corta
+- Q: Títulos duplicados → A: Permitir duplicados; el ID numérico es la identidad única (dos tareas con el mismo título coexisten sin error)
+- Q: Límites de longitud en campos → A: Título máx 200 caracteres, descripción máx 2000 caracteres; el CLI rechaza inputs excedentes con mensaje de error claro
+- Q: UX cuando un filtro no devuelve resultados → A: Tabla con encabezado seguido del mensaje "No se encontraron tareas con el filtro aplicado." debajo
+
 ## User Scenarios & Testing
 
 ### User Story 1 - Crear tareas (Priority: P1)
@@ -112,6 +122,12 @@ Como usuario quiero modificar el título, descripción o prioridad de una tarea 
 - **FR-015**: El sistema DEBE usar códigos de salida 0 para éxito y 1 para error
 - **FR-016**: El sistema DEBE persistir los datos en SQLite en `~/.task-cli/tasks.db`
 - **FR-017**: El sistema DEBE crear el directorio `~/.task-cli/` y la base de datos automáticamente al primer uso
+- **FR-018**: El sistema DEBE mostrar todos los mensajes de usuario (help, errores, tabla, prompts) en idioma español
+- **FR-019**: El sistema DEBE habilitar el modo WAL en SQLite (`PRAGMA journal_mode=WAL`) para permitir lecturas concurrentes
+- **FR-020**: El sistema DEBE permitir múltiples tareas con el mismo título sin restricción (la identidad es el ID)
+- **FR-021**: El sistema DEBE rechazar títulos con más de 200 caracteres con mensaje de error indicando el límite
+- **FR-022**: El sistema DEBE rechazar descripciones con más de 2000 caracteres con mensaje de error indicando el límite
+- **FR-023**: El sistema DEBE mostrar el encabezado de la tabla seguido del mensaje "No se encontraron tareas con el filtro aplicado." cuando un filtro de `list` no devuelve resultados
 
 ### Key Entities
 
