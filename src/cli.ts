@@ -2,6 +2,7 @@ import { Command } from 'commander';
 import { registerAddCommand } from './commands/add.js';
 import { registerListCommand } from './commands/list.js';
 import { registerStatusCommand } from './commands/status.js';
+import { registerUpdateCommand } from './commands/update.js';
 
 const program = new Command();
 program
@@ -12,6 +13,7 @@ program
 registerAddCommand(program);
 registerListCommand(program);
 registerStatusCommand(program);
+registerUpdateCommand(program);
 
 program.parseAsync(process.argv).catch((err: unknown) => {
   const message = err instanceof Error ? err.message : 'Error desconocido';
