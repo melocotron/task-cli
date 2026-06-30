@@ -1,50 +1,48 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Task CLI Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. TypeScript + Node.js LTS
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+TypeScript con Node.js (versión LTS). Compilar con `tsx` o similar para ejecución directa.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. SQLite como almacenamiento
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Base de datos SQLite usando `better-sqlite3`. La base de datos se almacena en un archivo local en el directorio del usuario (`~/.task-cli/tasks.db`).
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Estructura plana del proyecto
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Mantener la estructura simple y plana. No usar clean architecture ni capas excesivas para un CLI de este tamaño. Organizar por funcionalidad: `commands/`, `db/`, `utils/`.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Estilo funcional sobre clases
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Usar funciones puras siempre que sea posible. `camelCase` para variables y funciones. `PascalCase` solo para tipos e interfaces.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Commander.js para CLI
+
+Usar Commander.js para el parseo de argumentos y comandos.
+
+### VI. Manejo de errores claro
+
+Nunca mostrar stack traces al usuario. Mostrar mensajes claros y accionables. Usar códigos de salida apropiados (0 para éxito, 1 para error).
+
+## Tecnologías y dependencias
+
+- **Runtime:** Node.js LTS
+- **Lenguaje:** TypeScript
+- **Base de datos:** SQLite via `better-sqlite3`
+- **CLI framework:** Commander.js
+- **Ejecución:** `tsx` para desarrollo
+
+## Flujo de desarrollo
+
+1. Las especificaciones se escriben antes que el código
+2. Los cambios se realizan mediante el flujo de SpecKit: specify → plan → tasks → implement
+3. Cada funcionalidad sigue el ciclo completo antes de pasar a la siguiente
+4. Los commits se realizan al completar cada fase
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Esta constitución es la fuente de autoridad del proyecto. Cualquier enmienda requiere documentación, aprobación y plan de migración. Todas las implementaciones deben verificar cumplimiento con estos principios.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-06-29 | **Last Amended**: 2026-06-29
