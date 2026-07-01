@@ -114,3 +114,24 @@ export function updateTask(
   const updated = stmt.get(...params) as Task;
   return { ok: true, task: updated };
 }
+
+export type DeleteResult =
+  | { ok: true }
+  | { ok: false; reason: 'not-found' | 'invalid-status'; message: string };
+
+export function deleteTask(id: number): DeleteResult {
+  const current = getTaskById(id);
+  if (current === null) {
+    return { ok: false, reason: 'not-found', message: `Tarea con ID ${id} no encontrada.` };
+  }
+  if (current.status !== 'todo') {
+    return {
+      ok: false,
+      reason: 'invalid-status',
+      message: `No se puede eliminar la tarea #${id} porque está en estado "${current.status}". Cámbiala a "todo" primero con: task status ${id} todo`,
+    };
+  }
+  const db = getDb();
+  db.prepare('DELETE FROM tasks WHERE id = ?').run(id);
+  return { ok: true };
+}
