@@ -31,7 +31,7 @@ description: "Task list for Delete Task (status guard) feature"
 
 **⚠️ CRITICAL**: No user story work puede empezar hasta confirmar que la importación de módulos heredados funciona.
 
-- [ ] T001 Verify imports from MVP 001 work: `getTaskById` exportado de `src/db/tasks.ts` y `cliError`/`cliSuccess` de `src/utils/errors.ts` siguen disponibles (sin acción si compila: `npx tsc --noEmit`)
+- [x] T001 Verify imports from MVP 001 work: `getTaskById` exportado de `src/db/tasks.ts` y `cliError`/`cliSuccess` de `src/utils/errors.ts` siguen disponibles (sin acción si compila: `npx tsc --noEmit`)
 
 **Checkpoint**: Foundation ready — extensiones pueden comenzar.
 
@@ -45,8 +45,8 @@ description: "Task list for Delete Task (status guard) feature"
 
 ### Implementation for User Story 1
 
-- [ ] T002 [US1] Ampliar `src/db/tasks.ts`: añadir función `deleteTask(id: number): DeleteResult` (excluyendo la rama de validación de estado — se maneja en otra US) retornando `{ ok: true } | { ok: false; reason: 'not-found' | 'invalid-status'; message: string }`; primeramente solo maneja `not-found` (luego se ampliará)
-- [ ] T003 [US1] Crear `src/commands/delete.ts`: exporta `registerDeleteCommand(program: Command)` con argumento posicional `<id>`; valida que sea entero positivo (CLIError si no); llama a `deleteTask`; en éxito imprime `✓ Tarea #<id> eliminada.`; en error llama a `cliError(message)`
+- [x] T002 [US1] Ampliar `src/db/tasks.ts`: añadir función `deleteTask(id: number): DeleteResult` (excluyendo la rama de validación de estado — se maneja en otra US) retornando `{ ok: true } | { ok: false; reason: 'not-found' | 'invalid-status'; message: string }`; primeramente solo maneja `not-found` (luego se ampliará)
+- [x] T003 [US1] Crear `src/commands/delete.ts`: exporta `registerDeleteCommand(program: Command)` con argumento posicional `<id>`; valida que sea entero positivo (CLIError si no); llama a `deleteTask`; en éxito imprime `✓ Tarea #<id> eliminada.`; en error llama a `cliError(message)`
 
 **Checkpoint**: US1 parcialmente funcional. Las fallas por estado no se manejan todavía (vienen en US2).
 
@@ -60,8 +60,8 @@ description: "Task list for Delete Task (status guard) feature"
 
 ### Implementation for User Story 2
 
-- [ ] T004 [US2] Ampliar `deleteTask` en `src/db/tasks.ts`: añadir validación de status; si `current.status !== 'todo'` retornar `{ ok: false, reason: 'invalid-status', message: \`No se puede eliminar la tarea #${id} porque está en estado "${current.status}". Cámbiala a "todo" primero con: task status ${id} todo\` }`
-- [ ] T005 [P] [US2] Validar manualmente: con DB pre-poblada de `tests/perf-smoke.mjs`, ejecutar `delete` sobre tarea en `in-progress` y observar mensaje completo
+- [x] T004 [US2] Ampliar `deleteTask` en `src/db/tasks.ts`: añadir validación de status; si `current.status !== 'todo'` retornar `{ ok: false, reason: 'invalid-status', message: \`No se puede eliminar la tarea #${id} porque está en estado "${current.status}". Cámbiala a "todo" primero con: task status ${id} todo\` }`
+- [x] T005 [P] [US2] Validar manualmente: con DB pre-poblada de `tests/perf-smoke.mjs`, ejecutar `delete` sobre tarea en `in-progress` y observar mensaje completo
 
 **Checkpoint**: US2 funcional. La tarea no se elimina cuando está en estado distinto a `todo`.
 
@@ -75,7 +75,7 @@ description: "Task list for Delete Task (status guard) feature"
 
 ### Implementation for User Story 3
 
-- [ ] T006 [US3] US3 ya implementada en T002 (la rama `not-found` cubre este scenario); sin acción adicional
+- [x] T006 [US3] US3 ya implementada en T002 (la rama `not-found` cubre este scenario); sin acción adicional
 
 **Checkpoint**: Las 3 US funcionales (US1, US2, US3).
 
@@ -83,13 +83,13 @@ description: "Task list for Delete Task (status guard) feature"
 
 ## Phase 5: Polish & Cross-Cutting
 
-- [ ] T007 [P] Validar acceptance scenarios completos ejecutando los pasos de `specs/002-delete-task/quickstart.md` (US1, US2, US3, edge cases); capturar discrepancias
-- [ ] T008 [P] Verificar exit codes 0/1 (heredado del MVP; SC-002)
-- [ ] T009 [P] Verificar mensajes en español, sin stack traces (heredado del MVP)
-- [ ] T010 [P] Smoke test de regresión MVP: ejecutar `add`, `list`, `status`, `update` — todos deben seguir funcionando
-- [ ] T011 [P] Performance smoke (SC-001): poblar DB con `tests/perf-smoke.mjs`; ejecutar `task delete 1` y medir <1s
-- [ ] T012 Actualizar `README.md`: añadir sección "Eliminar tareas" con tabla de flags del comando nuevo
-- [ ] T013 Final commit en `002-delete-task` con mensaje `feat: implement delete command with status guard`
+- [x] T007 [P] Validar acceptance scenarios completos ejecutando los pasos de `specs/002-delete-task/quickstart.md` (US1, US2, US3, edge cases); capturar discrepancias
+- [x] T008 [P] Verificar exit codes 0/1 (heredado del MVP; SC-002)
+- [x] T009 [P] Verificar mensajes en español, sin stack traces (heredado del MVP)
+- [x] T010 [P] Smoke test de regresión MVP: ejecutar `add`, `list`, `status`, `update` — todos deben seguir funcionando
+- [x] T011 [P] Performance smoke (SC-001): poblar DB con `tests/perf-smoke.mjs`; ejecutar `task delete 1` y medir <1s
+- [x] T012 Actualizar `README.md`: añadir sección "Eliminar tareas" con tabla de flags del comando nuevo
+- [x] T013 Final commit en `002-delete-task` con mensaje `feat: implement delete command with status guard`
 
 ---
 
