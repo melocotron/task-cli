@@ -10,6 +10,7 @@ CLI local para gestión de tareas personales construido con TypeScript, Node.js 
 - Listar tareas con filtros por estado y prioridad
 - Cambiar estado con validación de transiciones (`todo → in-progress → done`)
 - Actualizar título, descripción o prioridad de tareas existentes
+- **Eliminar tareas en estado `todo`** (hard delete, con guard de estado)
 - Base de datos local en SQLite con modo WAL habilitado
 - Mensajes y help en español
 - Sin stack traces: mensajes accionables con códigos de salida 0 (éxito) / 1 (error)
@@ -115,6 +116,25 @@ task update 1 --desc ""   # limpiar descripción (se almacena como NULL)
 | `--title` | Nuevo título (1-200 caracteres) |
 | `--desc` | Nueva descripción; usar `""` para limpiar a NULL |
 | `--priority` | Nueva prioridad: `high` \| `medium` \| `low` |
+
+### `task delete <id>`
+
+Elimina permanentemente una tarea, **solo si está en estado `todo`**.
+
+```bash
+task delete 3                    # éxito si la tarea #3 está en "todo"
+task status 4 todo && task delete 4  # revertir y luego eliminar si está en otro estado
+```
+
+Sin flags. Mensaje en caso de rechazo por estado:
+
+```
+✗ Error: No se puede eliminar la tarea #5 porque está en estado "in-progress". Cámbiala a "todo" primero con: task status 5 todo
+```
+
+Es **hard delete** (la fila desaparece de SQLite). El guard de estado funciona como confirmación implícita: si quieres borrar, primero devuélvela a `todo`.
+
+**Out of scope**: batch delete, soft delete, papelera de reciclaje, flag `--force`.
 
 ## Ubicación de datos
 
@@ -253,3 +273,7 @@ MIT — ver [LICENSE](LICENSE) si está presente en tu repo.
 ---
 
 Construido con el flujo de Spec-Driven Development (SpecKit): constitution → specify → clarify → plan → analyze → tasks → implement.
+
+Features entregadas:
+- `001-task-cli`: CRUD base (`add`/`list`/`status`/`update`)
+- `002-delete-task`: borrado con guard de estado
